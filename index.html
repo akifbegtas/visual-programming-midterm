@@ -593,6 +593,135 @@
       .nav-btn { width: auto; }
       main.content { padding: 1.25rem; }
     }
+
+    /* Sidebar Group Labels */
+    .nav-group-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 0.65rem 0.6rem 0.2rem 0.6rem;
+      margin-top: 0.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .nav-group-label:first-child {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0.1rem;
+    }
+
+    /* Interactive Code Cloze (Boşluk Doldurma) */
+    .cloze-card {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 0.85rem;
+      padding: 1.2rem 1.35rem;
+      margin: 1.25rem 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .cloze-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+    }
+    .cloze-title {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .cloze-mode-group {
+      display: inline-flex;
+      background-color: var(--surface-alt);
+      border-radius: 0.5rem;
+      padding: 0.2rem;
+      border: 1px solid var(--border);
+      gap: 0.2rem;
+    }
+    .mode-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 0.28rem 0.65rem;
+      border-radius: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .mode-pill.active {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+    .cloze-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .cloze-input {
+      font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+      font-size: 0.88rem;
+      background-color: #161b22;
+      color: #f0f6fc;
+      border: 1.5px dashed #58a6ff;
+      border-radius: 0.35rem;
+      padding: 0.12rem 0.45rem;
+      margin: 0 0.15rem;
+      min-width: 90px;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .cloze-input:focus {
+      border-style: solid;
+      border-color: #c084fc;
+      background-color: #1f2937;
+    }
+    .cloze-input.sentence {
+      width: min(100%, 540px);
+    }
+    .cloze-input.correct {
+      border-style: solid;
+      border-color: #22c55e;
+      background-color: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+    .cloze-input.wrong {
+      border-style: solid;
+      border-color: #ef4444;
+      background-color: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+    }
+    .cloze-input.revealed {
+      border-style: solid;
+      border-color: #f59e0b;
+      background-color: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+    }
+    .cloze-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      align-items: center;
+    }
+    .cloze-feedback {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-left: 0.35rem;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
   </style>
 </head>
 <body>
@@ -601,17 +730,29 @@
   <aside class="sidebar">
     <div class="brand">
       <h1>🚀 Visual Programming</h1>
-      <p>Sıfırdan En Basit Anlatımla Vize Özeti (5 PDF Tek Sayfada)</p>
+      <p>Vize + Vize Sonrası (12 PDF Tam & İnteraktif Özet)</p>
     </div>
 
     <ul class="nav-menu">
+      <li class="nav-group-label">📘 Vize Konuları (1–5. PDF)</li>
       <li><button class="nav-btn active" onclick="switchTab('tab-files', this)">📁 1. Dosya Açma, Okuma & JSON</button></li>
       <li><button class="nav-btn" onclick="switchTab('tab-os-db', this)">🗂️ 2. Klasörler (OS) & Shelve</button></li>
       <li><button class="nav-btn" onclick="switchTab('tab-exceptions', this)">🛟 3. Hata Yakalama (Try-Except)</button></li>
       <li><button class="nav-btn" onclick="switchTab('tab-gui1', this)">🖼️ 4. Pencere & Butonlar (GUI 1)</button></li>
       <li><button class="nav-btn" onclick="switchTab('tab-gui2', this)">📐 5. Hizalama & Tıklama (GUI 2)</button></li>
-      <li><button class="nav-btn" onclick="switchTab('tab-glossary', this)">🇬🇧 6. İngilizce Kelime Sözlüğü</button></li>
-      <li><button class="nav-btn" onclick="switchTab('tab-quiz', this)">🎯 7. Kendini Test Et (10 Soru)</button></li>
+
+      <li class="nav-group-label">🚀 Vize Sonrası / Final (6–12. PDF)</li>
+      <li><button class="nav-btn" onclick="switchTab('tab-algo', this)">⚙️ 6. Env, Algoritma, SDP & Test</button></li>
+      <li><button class="nav-btn" onclick="switchTab('tab-numpy', this)">🔢 7. EDA & NumPy</button></li>
+      <li><button class="nav-btn" onclick="switchTab('tab-pandas', this)">🐼 8. EDA II — Pandas</button></li>
+      <li><button class="nav-btn" onclick="switchTab('tab-matplotlib', this)">📊 9. EDA III — Matplotlib</button></li>
+      <li><button class="nav-btn" onclick="switchTab('tab-scraping', this)">🕷️ 10. Web Scraping (BS4)</button></li>
+      <li><button class="nav-btn" onclick="switchTab('tab-regex', this)">🔍 11. Regular Expressions (Regex)</button></li>
+      <li><button class="nav-btn" onclick="switchTab('tab-ml', this)">🧠 12. Machine Learning & NN</button></li>
+
+      <li class="nav-group-label">📚 Sözlük & Sınav</li>
+      <li><button class="nav-btn" onclick="switchTab('tab-glossary', this)">🇬🇧 İngilizce Kelime Sözlüğü</button></li>
+      <li><button class="nav-btn" onclick="switchTab('tab-quiz', this)">🎯 Kendini Test Et</button></li>
     </ul>
 
     <div class="sidebar-footer">
@@ -1326,15 +1467,670 @@ frame1.<span class="fn">pack</span>(side=LEFT)
       </div>
     </section>
 
+    <!-- ==================== BÖLÜM 6: ALGORITHMS, ENV, SDP & TESTING ==================== -->
+    <section id="tab-algo" class="tab-section">
+      <div class="section-header">
+        <span class="badge">6. PDF (Vize Sonrası) • Algorithms and Diagrams</span>
+        <h2>6. Environments, Algoritma & Akış Şemaları, Design Patterns & Testing</h2>
+        <p>Sanal ortamlar (venv), algoritma tasarımı, pseudocode, flowchart sembolleri, 23 GoF tasarım deseni ve yazılım test türleri.</p>
+      </div>
+
+      <div class="analogy-box">
+        <h4>🏠 Günlük Hayat Benzetmesi: Çalışma Odası (Study Room)</h4>
+        <p>Bilgisayarın büyük bir <strong>oda</strong> gibidir. Ders çalışmak, iş projesi yapmak ve hobi için ayrı masalar/alanlar kurarsın. Python'daki her <span class="term">Virtual Environment (Sanal Ortam)</span> da birbirinden izole ayrı bir çalışma masasıdır; bir projede kurduğun paket sürümü diğer projeyi bozmaz.</p>
+      </div>
+
+      <div class="card">
+        <h3>1) Environments (Ortamlar) & Sanal Ortam Yönetimi</h3>
+        <p><strong>Environment:</strong> Programın çalıştığı bağlam/çevredir. İzolasyon sağlar, ekip çalışmasını kolaylaştırır, tekrarlanabilirlik (<em>reproducibility</em>) sunar ve kütüphane/sürüm çakışmalarını önler.</p>
+        <div class="grid-3" style="margin-top:0.85rem;">
+          <div class="alert" style="margin:0;">
+            <strong>💻 Development Env</strong><br>
+            Kod yazma ve hata ayıklama ortamı. Araçlar: text editors, IDEs, debuggers (<strong>PyCharm, VS Code</strong>).
+          </div>
+          <div class="alert alert-warn" style="margin:0;">
+            <strong>🧪 Testing Env</strong><br>
+            Canlıya almadan önce test ortamı. Production'ı taklit eder ama kontrollü değişkenlerle (<strong>Staging servers, pytest</strong>).
+          </div>
+          <div class="alert" style="margin:0; border-left-color:var(--success);">
+            <strong>🚀 Production Env</strong><br>
+            Son kullanıcıya sunulan ortam. Performans, güvenlik ve ölçeklenebilirlik odaklıdır (<strong>Servers, AWS, Azure</strong>).
+          </div>
+        </div>
+        <ul>
+          <li><strong>Python Ortam Bileşenleri:</strong> Python Interpreter, Virtual Environments (<code>virtualenv</code> / <code>venv</code>), Package Managers (<code>pip</code>), Python Version Managers (<code>pyenv</code>), IDEs & Text Editors, Online Environments.</li>
+          <li><strong>Bağımlılık Dosyası:</strong> <code>requirements.txt</code> ile projedeki paket ve sürümler sabitlenir.</li>
+        </ul>
+        <pre><code><span class="cm"># 1. Sanal ortam oluşturma</span>
+virtualenv myenv
+
+<span class="cm"># 2. Aktifleştirme (Activate)</span>
+source myenv/bin/activate      <span class="cm"># macOS / Linux</span>
+myenv\Scripts\activate         <span class="cm"># Windows</span>
+
+<span class="cm"># 3. Paket yükleme, listeyi kaydetme ve dosyadan kurma</span>
+pip install package1 package2
+pip freeze > requirements.txt
+pip install -r requirements.txt</code></pre>
+      </div>
+
+      <div class="cloze-mount" data-id="algo-venv"></div>
+
+      <div class="card">
+        <h3>2) Algorithms, Pseudocode & Flowcharts (Akış Şemaları)</h3>
+        <ul>
+          <li><strong>Algoritma Özellikleri:</strong> Kesinlik (<em>precision</em>), belirsizlik olmaması (<em>unambiguity</em>), etkinlik (<em>effectiveness</em>) ve sonlu adım (<em>finite steps</em>).</li>
+          <li><strong>Tasarım Adımları:</strong> Problem analysis → Algorithm development → Verification.</li>
+          <li><strong>Program Control:</strong> Komutların çalıştırılma sırasını belirlemektir. (Sırayı karıştırırsan duş almadan önce giyinip işe sırılsıklam gidersin!)</li>
+          <li><strong>Pseudocode:</strong> Bilgisayarın çalıştırmadığı, insanın Python'a geçmeden önce algoritmayı tasarladığı gayriresmî yapay dildir.</li>
+        </ul>
+
+        <div class="grid-2" style="margin-top:0.85rem;">
+          <div>
+            <h4>Python Kodu (Linear Search)</h4>
+            <pre><code><span class="kw">def</span> <span class="fn">search</span>(arr, n, x):
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n):
+        <span class="kw">if</span> (arr[i] == x):
+            <span class="kw">return</span> i
+    <span class="kw">return</span> -<span class="nm">1</span></code></pre>
+          </div>
+          <div>
+            <h4>Pseudocode Karşılığı</h4>
+            <pre><code>FUNCTION linearSearch(list, searchTerm):
+    FOR index FROM 0 -> length(list):
+        IF list[index] == searchTerm THEN
+            RETURN index
+        ENDIF
+    ENDLOOP
+    RETURN -1
+END FUNCTION</code></pre>
+          </div>
+        </div>
+
+        <h4>Flowchart Sembolleri & Böhm-Jacopini Kontrol Yapıları</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Sembol</th><th>Adı</th><th>Görevi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>⬭ Oval / Kapsül</td><td><strong>Terminal Symbol</strong></td><td>Başlangıç (Start) veya Bitiş (Stop) noktasını gösterir.</td></tr>
+              <tr><td>▱ Paralelkenar</td><td><strong>Input/Output Symbol</strong></td><td>Kullanıcıdan veri alma (Read) veya ekrana yazdırma (Print).</td></tr>
+              <tr><td>▭ Dikdörtgen</td><td><strong>Process Symbol</strong></td><td>Tek bir işlem/atama adımı (ör. <code>total = total + grade</code>).</td></tr>
+              <tr><td>▯ Çift Çizgili Dikdörtgen</td><td><strong>Predefined Process</strong></td><td>Önceden tanımlı alt program / fonksiyon çağrısı.</td></tr>
+              <tr><td>◇ Baklava (Eşkenar Dörtgen)</td><td><strong>Decision Symbol</strong></td><td>İki değeri karşılaştıran karar noktası (True / False dallanması).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Böhm &amp; Jacopini Teoremi:</strong> Sadece <strong>3 kontrol yapısı</strong> yeterlidir: 1) <span class="term">Sequence</span> (Sıralı), 2) <span class="term">Selection</span> (<code>if / elif / else</code> — tekli veya ikili seçim), 3) <span class="term">Iteration</span> (<code>for / while / case</code>). Bunlar yalnızca <strong>stacking</strong> (art arda dizme) ve <strong>nesting</strong> (iç içe koyma) ile birleştirilir.</p>
+
+        <div class="grid-2" style="margin-top:0.75rem;">
+          <pre><code><span class="cm"># Single &amp; Double Selection</span>
+<span class="kw">if</span> grade >= <span class="nm">60</span>:
+    <span class="fn">print</span>(<span class="st">"Passed"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="st">"Failed"</span>)</code></pre>
+          <pre><code><span class="cm"># While &amp; For Döngüleri</span>
+<span class="kw">while</span> product <= <span class="nm">100</span>:
+    product *= <span class="nm">3</span>  <span class="cm"># Artışı (increment) unutma!</span>
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">1</span>, <span class="nm">6</span>, <span class="nm">1</span>):
+    <span class="fn">print</span>(i)</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3) Software Design Patterns (SDP — Yazılım Tasarım Desenleri)</h3>
+        <p>Yaygın yazılım tasarım problemlerine karşı yeniden kullanılabilir (<em>reusable</em>) çözüm şablonlarıdır. <strong>5 temel özelliği:</strong> <span class="term">Intent</span> (Amaç), <span class="term">Structure</span> (Yapı), <span class="term">Participants</span> (Katılımcılar), <span class="term">Collaboration</span> (İşbirliği), <span class="term">Consequences</span> (Sonuçlar/Trade-off'lar).</p>
+        <div class="grid-3" style="margin-top:0.85rem;">
+          <div class="alert" style="margin:0;">
+            <strong>🏗️ Creational (5)</strong><br>
+            Nesne oluşturma mekanizmaları:
+            <ol style="margin-left:1.2rem;margin-top:0.3rem;">
+              <li>Singleton</li><li>Factory</li><li>Abstract Factory</li><li>Builder</li><li>Prototype</li>
+            </ol>
+          </div>
+          <div class="alert" style="margin:0; border-left-color:var(--accent);">
+            <strong>🧱 Structural (7)</strong><br>
+            Sınıf ve nesne bileşimi:
+            <ol start="6" style="margin-left:1.2rem;margin-top:0.3rem;">
+              <li>Adapter</li><li>Composite</li><li>Proxy</li><li>Flyweight</li><li>Facade</li><li>Bridge</li><li>Decorator</li>
+            </ol>
+          </div>
+          <div class="alert alert-warn" style="margin:0;">
+            <strong>🤝 Behavioral (11)</strong><br>
+            Nesneler arası iletişim &amp; sorumluluk:
+            <ol start="13" style="margin-left:1.2rem;margin-top:0.3rem;font-size:0.88rem;">
+              <li>Template Method</li><li>Mediator</li><li>Chain of Responsibility</li><li>Observer</li><li>Strategy</li><li>Command</li><li>State</li><li>Visitor</li><li>Iterator</li><li>Interpreter</li><li>Memento</li>
+            </ol>
+          </div>
+        </div>
+        <p style="margin-top:0.75rem;"><strong>Avantajları:</strong> Reusability, Maintainability, Scalability, Best Practices, Collaboration. <strong>Dezavantajı:</strong> Learning Curve (öğrenme eğrisi).</p>
+      </div>
+
+      <div class="card">
+        <h3>4) Software Testing (Yazılım Testi)</h3>
+        <p>Beklenen (<em>expected</em>) ile gerçekleşen (<em>actual</em>) sonuçlar arasındaki farkları yakalamak için yapılır.</p>
+        <div class="grid-2">
+          <div>
+            <h4>10 Test Türü</h4>
+            <p>Unit Testing • Integration Testing • System Testing • Acceptance Testing • Regression Testing • Functional Testing • Non-Functional Testing • Smoke Testing • Load Testing • Security Testing</p>
+            <h4>En İyi Uygulamalar (Best Practices)</h4>
+            <ul>
+              <li><strong>TDD</strong> (Test-Driven Development)</li>
+              <li><strong>CI/CD</strong> (Continuous Integration &amp; Testing)</li>
+              <li>Test senaryolarını önceliklendirme</li>
+              <li><strong>Mocking &amp; Stubbing</strong> kullanma</li>
+              <li>Test sonuçlarını izleme ve analiz etme</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Python Test Araçları (Frameworks)</h4>
+            <ul>
+              <li><strong>Pytest:</strong> Ölçeklenebilir, sade ve okunabilir testler için en popüler framework.</li>
+              <li><strong>Unittest:</strong> Python'ın yerleşik (built-in) framework'ü (Java JUnit tabanlı).</li>
+              <li><strong>doctest:</strong> Docstring içindeki örneklerin beklenen çıktıyı verip vermediğini kontrol eder.</li>
+              <li><strong>Selenium:</strong> Web uygulamalarını otomatik test etme aracı.</li>
+              <li><strong>Coverage.py:</strong> Testlerin kodun yüzde kaçını kapsadığını (code coverage) ölçer.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="cloze-mount" data-id="algo-search"></div>
+    </section>
+
+    <!-- ==================== BÖLÜM 7: EDA & NUMPY ==================== -->
+    <section id="tab-numpy" class="tab-section">
+      <div class="section-header">
+        <span class="badge">7. PDF (Vize Sonrası) • Exploratory Data Analysis (Part I)</span>
+        <h2>7. Keşifsel Veri Analizi (EDA), Jupyter &amp; NumPy</h2>
+        <p>Veriyi tanıma adımları, Jupyter Notebook ve C hızında çalışan çok boyutlu NumPy dizileri.</p>
+      </div>
+
+      <div class="card">
+        <h3>1) EDA (Exploratory Data Analysis) Nedir &amp; 6 Adımı</h3>
+        <p>Verinin dağılımını, değişkenliğini, kalıplarını, aykırı değerlerini (<em>outliers</em>) ve eksiklerini görselleştirme ve özetleme sürecidir. En çok kullanılan 3 kütüphane: <strong>NumPy</strong>, <strong>Pandas</strong>, <strong>Matplotlib</strong>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Adım</th><th>İngilizce Adı</th><th>Ne Yapılır?</th></tr></thead>
+            <tbody>
+              <tr><td>Step 1</td><td><strong>Distinguish Attributes</strong></td><td>Sayısal mı kategorik mi, değişken türlerini ayırma.</td></tr>
+              <tr><td>Step 2</td><td><strong>Univariate Analysis</strong></td><td>Tek bir değişkenin dağılımını inceleme.</td></tr>
+              <tr><td>Step 3</td><td><strong>Bi-/Multivariate Analysis</strong></td><td>İki veya daha fazla değişken arasındaki ilişkileri inceleme.</td></tr>
+              <tr><td>Step 4</td><td><strong>Detect Aberrant &amp; Missing Values</strong></td><td>Hatalı ve eksik (NaN) değerleri tespit etme.</td></tr>
+              <tr><td>Step 5</td><td><strong>Detect Outliers</strong></td><td>Aykırı (uç) değerleri yakalama.</td></tr>
+              <tr><td>Step 6</td><td><strong>Feature Engineering</strong></td><td>Model için yeni/daha anlamlı özellikler türetip Business Insights sunma.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2) Jupyter Notebook</h3>
+        <p>Eskiden <em>IPython</em> olarak bilinirdi; artık <strong>kernels</strong> aracılığıyla Python, R, Julia gibi dilleri destekleyen açık kaynaklı, hücre (<em>cell</em>) tabanlı web arayüzüdür.</p>
+        <pre><code>pip install jupyter
+jupyter notebook</code></pre>
+      </div>
+
+      <div class="card">
+        <h3>3) NumPy (Numerical Python)</h3>
+        <p><strong>2006</strong> yılında <strong>Travis Oliphant</strong> tarafından Python listelerinin sayısal verilerdeki sınırlamalarını aşmak için geliştirildi. Pandas, scikit-learn ve TensorFlow'un temelidir.</p>
+        <div class="grid-2">
+          <div>
+            <h4>NumPy Array vs Python List</h4>
+            <ul>
+              <li><strong>Fixed size &amp; Homogeneous dtype:</strong> Sabit boyutludur ve tüm elemanları aynı veri tipindedir.</li>
+              <li><strong>Memory efficiency:</strong> Çok daha az bellek tüketir.</li>
+              <li><strong>Speed:</strong> İşlemler C dilinde yazıldığı için çok hızlıdır.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Temel Array Özellikleri (Attributes)</h4>
+            <ul>
+              <li><code>arr.shape</code>: Boyutları tuple olarak verir → Örn: 1D <code>(4,)</code>, 2D <code>(2, 3)</code>, 3D <code>(4, 3, 2)</code>.</li>
+              <li><code>arr.size</code>: Dizideki toplam eleman sayısı.</li>
+              <li><code>arr.dtype</code>: Elemanların veri tipi (<code>int64</code>, <code>float64</code>, string vb.).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="alert" style="margin-top:0.5rem;">
+          <strong>Slayttaki 4 NumPy Konu Başlığı:</strong><br>
+          • <strong>Numpy_1:</strong> Creating D-Arrays, Initialization Placeholders (<code>zeros</code>, <code>ones</code>), I/O<br>
+          • <strong>Numpy_2:</strong> Data Types, Inspecting and Array Manipulation<br>
+          • <strong>Numpy_3:</strong> Arithmetic Operations, Aggregate Functions, Array Filter<br>
+          • <strong>Numpy_4:</strong> Matrix Operations (<code>matmul</code>/<code>dot</code>), Indexing and Slicing
+        </div>
+        <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+a = np.<span class="fn">array</span>([[<span class="nm">5.2</span>, <span class="nm">3.0</span>, <span class="nm">4.5</span>],
+              [<span class="nm">9.1</span>, <span class="nm">0.1</span>, <span class="nm">0.3</span>]])
+<span class="fn">print</span>(a.shape)  <span class="cm"># (2, 3) -> axis 0: 2 satır, axis 1: 3 sütun</span>
+<span class="fn">print</span>(a.size)   <span class="cm"># 6</span>
+<span class="fn">print</span>(a.dtype)  <span class="cm"># float64</span></code></pre>
+      </div>
+
+      <div class="cloze-mount" data-id="numpy-basics"></div>
+    </section>
+
+    <!-- ==================== BÖLÜM 8: EDA II - PANDAS ==================== -->
+    <section id="tab-pandas" class="tab-section">
+      <div class="section-header">
+        <span class="badge">8. PDF (Vize Sonrası) • Exploratory Data Analysis – Part II</span>
+        <h2>8. EDA II — Pandas (Series, DataFrame &amp; Veri Manipülasyonu)</h2>
+        <p>Panel Data: Tablosal verileri okuma, filtreleme, temizleme, birleştirme ve gruplama.</p>
+      </div>
+
+      <div class="card">
+        <h3>1) Pandas Nedir &amp; İki Temel Veri Yapısı</h3>
+        <p><strong>2008</strong>'de <strong>Wes McKinney</strong> tarafından AQR Capital Management'ta NumPy üzerine inşa edildi. Adı <em>Panel Data</em>'dan gelir.</p>
+        <div class="grid-2">
+          <div class="alert" style="margin:0;">
+            <strong>📊 Series (1D)</strong><br>
+            Tek boyutlu etiketli dizi (<em>1D labeled array</em>). İçinde <strong>Series Index</strong>, <strong>Series Name</strong> ve <strong>Series Values</strong> bulunur.
+          </div>
+          <div class="alert" style="margin:0; border-left-color:var(--accent);">
+            <strong>📋 DataFrame (2D)</strong><br>
+            Birden fazla Series'in yan yana gelmesiyle oluşan Excel tablosu benzeri 2D yapı. <code>axis=0</code> satırlar (Index), <code>axis=1</code> sütunlardır (Columns). Eksik veriler <code>NaN</code> olarak görünür.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2) Pandas_1 &amp; Pandas_2: Seçim (loc/iloc) ve Birleştirme (concat/merge)</h3>
+        <ul>
+          <li><code>loc[]</code>: Etiket (label/isim) bazlı satır-sütun seçimi.</li>
+          <li><code>iloc[]</code>: Tam sayı indeks (integer position) bazlı seçim.</li>
+          <li><code>pd.concat([df1, df2])</code>: DataFrame'leri belirli bir eksen boyunca üst üste/yan yana yapıştırır (varsayılan <code>axis=0</code> yani satır ekleme).</li>
+          <li><code>pd.merge(df1, df2, on='key', how='inner')</code>: Ortak sütun/anahtarlar üzerinden SQL tarzı birleştirme yapar: <strong>Inner Join</strong> (kesişim), <strong>Left Join</strong> (sol tam), <strong>Right Join</strong> (sağ tam), <strong>Full Outer Join</strong> (tam birleşim).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>3) Pandas_3: Tüm Kritik Metotlar (Slaytlardan Eksiksiz Liste)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kategori</th><th>Metot / Özellikler</th><th>Açıklama</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Dosya Okuma</strong></td><td><code>read_csv()</code>, <code>read_excel()</code></td><td>CSV veya Excel dosyasını DataFrame'e yükler.</td></tr>
+              <tr><td><strong>Özet &amp; Bilgi</strong></td><td><code>info()</code>, <code>head()</code>, <code>tail()</code>, <code>describe()</code>, <code>count()</code>, <code>nunique()</code>, <code>shape</code>, <code>dtypes</code>, <code>columns</code></td><td>Özet bilgi, ilk/son n satır, istatistikler, null olmayan sayısı, benzersiz sayısı, boyut, tipler, sütun adları.</td></tr>
+              <tr><td><strong>Toplulaştırma</strong></td><td><code>min()</code>, <code>max()</code>, <code>sum()</code>, <code>mean()</code>, <code>median()</code></td><td>Belirtilen eksen boyunca en küçük, en büyük, toplam, ortalama, medyan.</td></tr>
+              <tr><td><strong>Seçim &amp; Sıralama</strong></td><td><code>nsmallest()</code>, <code>nlargest()</code>, <code>sort_values()</code></td><td>En küçük/büyük n eleman ve sütuna göre sıralama.</td></tr>
+              <tr><td><strong>Filtreleme</strong></td><td><code>query()</code>, <code>isin()</code></td><td>İfade stringi ile filtreleme (<code>df.query("Age > 25")</code>) ve liste içinde varlık kontrolü.</td></tr>
+              <tr><td><strong>Temizleme</strong></td><td><code>dropna()</code>, <code>fillna()</code>, <code>drop()</code>, <code>inplace=True</code>, <code>reset_index()</code></td><td>Eksik satırları silme, doldurma, satır/sütun silme, orijinali kalıcı değiştirme, indeksi sıfırlama.</td></tr>
+              <tr><td><strong>Gruplama</strong></td><td><code>groupby()</code>, <code>unique()</code>, <code>value_counts()</code></td><td>Sütuna göre gruplama, benzersiz değer dizisi, her değerin frekans sayımı.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+df = pd.<span class="fn">read_csv</span>(<span class="st">"players.csv"</span>)
+df.<span class="fn">dropna</span>(inplace=<span class="kw">True</span>)
+df.<span class="fn">reset_index</span>(drop=<span class="kw">True</span>, inplace=<span class="kw">True</span>)
+top_salaries = df.<span class="fn">nlargest</span>(<span class="nm">5</span>, <span class="st">"Salary"</span>)
+team_avg = df.<span class="fn">groupby</span>(<span class="st">"Team"</span>)[<span class="st">"Salary"</span>].<span class="fn">mean</span>()</code></pre>
+      </div>
+
+      <div class="cloze-mount" data-id="pandas-ops"></div>
+    </section>
+
+    <!-- ==================== BÖLÜM 9: EDA III - MATPLOTLIB ==================== -->
+    <section id="tab-matplotlib" class="tab-section">
+      <div class="section-header">
+        <span class="badge">9. PDF (Vize Sonrası) • Exploratory Data Analysis – Part III</span>
+        <h2>9. EDA III — Matplotlib (Veri Görselleştirme)</h2>
+        <p>Figure &amp; Axes mimarisi, 6 adımlı çizim iş akışı ve tüm grafik türleri.</p>
+      </div>
+
+      <div class="card">
+        <h3>1) Matplotlib Temelleri &amp; 6 Adımlı İş Akışı (Workflow)</h3>
+        <p><strong>2003</strong>'te <strong>John D. Hunter</strong> tarafından MATLAB'den esinlenerek geliştirildi. Standart import: <code>import matplotlib.pyplot as plt</code>.</p>
+        <div class="grid-2">
+          <div>
+            <h4>Temel Kavramlar</h4>
+            <ul>
+              <li><strong>Figure:</strong> Tüm grafik elemanlarını tutan en üst düzey kapsayıcı (tuval).</li>
+              <li><strong>Axes:</strong> Figure içinde verinin gerçekten çizildiği eksen alanı.</li>
+              <li><strong>Subplots:</strong> Tek bir Figure içinde birden fazla grafik oluşturma.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>6 Adımlı Workflow</h4>
+            <ol style="margin-left:1.25rem;">
+              <li><strong>Prepare Data</strong> (Veriyi hazırla)</li>
+              <li><strong>Create Plot</strong> (Grafiği/Figure'ı oluştur)</li>
+              <li><strong>Plot</strong> (Çiz)</li>
+              <li><strong>Customized Plot</strong> (Renk, etiket, başlık ekle)</li>
+              <li><strong>Save Plot</strong> (<code>savefig</code> ile kaydet)</li>
+              <li><strong>Show Plot</strong> (<code>show()</code> ile göster)</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2) Grafik Türleri &amp; Slayt Komutları (Matplotlib_1 &amp; Matplotlib_2)</h3>
+        <p><strong>Matplotlib_1 (Çizgi &amp; Özelleştirme):</strong> <code>plot</code>, <code>show</code>, <code>marker</code>, <code>linestyle</code>, <code>color</code>, <code>linewidth</code>, <code>title</code>, <code>xlabel</code>/<code>ylabel</code>, <code>legend</code>, <code>grid</code>, <code>subplot</code>, <code>tight_layout</code>, <code>savefig</code>.</p>
+        <p><strong>Matplotlib_2 (Diğer Türler):</strong> <code>scatter</code> (saçılım), <code>pie</code> (pasta), <code>bar</code> (çubuk), <code>3D</code> (ayrıca slaytlarda <em>Heatmap</em> ve <em>Histogram</em> da örneklenmiştir).</p>
+        <pre><code><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+x = [<span class="nm">0</span>, <span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>]
+y = [<span class="nm">3</span>, <span class="nm">8</span>, <span class="nm">1</span>, <span class="nm">10</span>]
+
+plt.<span class="fn">plot</span>(x, y, color=<span class="st">"red"</span>, marker=<span class="st">"o"</span>, linestyle=<span class="st">"--"</span>, linewidth=<span class="nm">2</span>, label=<span class="st">"Trend"</span>)
+plt.<span class="fn">title</span>(<span class="st">"Örnek Çizgi Grafiği"</span>)
+plt.<span class="fn">xlabel</span>(<span class="st">"X Ekseni"</span>)
+plt.<span class="fn">ylabel</span>(<span class="st">"Y Ekseni"</span>)
+plt.<span class="fn">legend</span>()
+plt.<span class="fn">grid</span>(<span class="kw">True</span>)
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">savefig</span>(<span class="st">"grafik.png"</span>)
+plt.<span class="fn">show</span>()</code></pre>
+      </div>
+
+      <div class="cloze-mount" data-id="matplotlib-plot"></div>
+    </section>
+
+    <!-- ==================== BÖLÜM 10: WEB SCRAPING (BEAUTIFUL SOUP) ==================== -->
+    <section id="tab-scraping" class="tab-section">
+      <div class="section-header">
+        <span class="badge">10. PDF (Vize Sonrası) • Web Scraping</span>
+        <h2>10. Web Scraping &amp; Beautiful Soup (bs4)</h2>
+        <p>Web sitelerinden yapısal veri çekme, HTML ağaç yapısı, parser'lar, CSS seçiciler ve etik kurallar.</p>
+      </div>
+
+      <div class="card">
+        <h3>1) Web Sitesi Türleri, Kurulum &amp; Etik Kurallar</h3>
+        <div class="grid-3">
+          <div class="alert" style="margin:0;"><strong>📄 Static Websites</strong><br>HTML &amp; CSS ile yazılır; her ziyaretçiye aynı içeriği gösterir.</div>
+          <div class="alert alert-warn" style="margin:0;"><strong>🔒 Hidden Websites</strong><br>Arama motorlarınca indekslenmez, özel erişim/yetki ister (dark web vb.).</div>
+          <div class="alert" style="margin:0; border-left-color:var(--accent);"><strong>⚡ Dynamic Websites</strong><br>Veritabanından veri çekerek kullanıcı etkileşimine göre anlık içerik üretir.</div>
+        </div>
+        <div class="alert alert-danger" style="margin-top:0.85rem;">
+          <strong>⚠️ Etik &amp; Yasal Uyarı:</strong> Bazı siteler <code>robots.txt</code> dosyasıyla kazımayı (scraping) yasaklar; popüler siteler bunun yerine <strong>API</strong> sunar. Etik dışı scraping <strong>IP adresinin engellenmesine (IP blocked)</strong> yol açabilir!
+        </div>
+        <pre><code>pip install beautifulsoup4   <span class="cm"># Ana kütüphane</span>
+pip install requests         <span class="cm"># HTTP istekleri için</span>
+pip install lxml             <span class="cm"># Harici hızlı C parser</span>
+pip install html5lib         <span class="cm"># Harici Python parser</span></code></pre>
+      </div>
+
+      <div class="card">
+        <h3>2) Parser Karşılaştırması (Slayttaki Tablo)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Parser</th><th>Kullanım</th><th>Avantajlar</th><th>Dezavantajlar</th></tr></thead>
+            <tbody>
+              <tr><td><strong>html.parser</strong></td><td><code>BeautifulSoup(markup, "html.parser")</code></td><td>Dahili (ek kurulum yok), iyi hız, toleranslı</td><td>lxml kadar hızlı değil, html5lib kadar esnek değil</td></tr>
+              <tr><td><strong>lxml (HTML)</strong></td><td><code>BeautifulSoup(markup, "lxml")</code></td><td>Çok hızlı, toleranslı (lenient)</td><td>Harici C bağımlılığı</td></tr>
+              <tr><td><strong>lxml (XML)</strong></td><td><code>BeautifulSoup(markup, "lxml-xml")</code> / <code>"xml"</code></td><td>Çok hızlı, desteklenen tek XML parser</td><td>Harici C bağımlılığı</td></tr>
+              <tr><td><strong>html5lib</strong></td><td><code>BeautifulSoup(markup, "html5lib")</code></td><td>Aşırı esnek, tarayıcı gibi ayrıştırır, geçerli HTML5 üretir</td><td>Çok yavaş, harici Python bağımlılığı</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3) Souping the Page &amp; 4 Temel Nesne Türü</h3>
+        <p>BeautifulSoup karmaşık HTML'i 4 temel Python nesnesine dönüştürür: <span class="term">Tag</span> (<code>bs4.element.Tag</code>, önemli özellikleri <code>.name</code> ve <code>.attrs</code>), <span class="term">NavigableString</span> (etiket içi metin: <code>.string</code>), <span class="term">BeautifulSoup</span> (tüm ayrıştırılmış belge) ve <span class="term">Comments</span>.</p>
+        <pre><code><span class="kw">from</span> bs4 <span class="kw">import</span> BeautifulSoup
+<span class="kw">import</span> requests
+
+url = <span class="st">"https://www.medipol.edu.tr"</span>
+req = requests.<span class="fn">get</span>(url)
+soup = <span class="fn">BeautifulSoup</span>(req.content, <span class="st">"html.parser"</span>)
+
+<span class="fn">print</span>(soup.<span class="fn">prettify</span>())       <span class="cm"># HTML'i girintili düzgün yazdırır</span>
+<span class="fn">print</span>(soup.title)            <span class="cm"># &lt;title&gt;...&lt;/title&gt;</span>
+<span class="fn">print</span>(soup.title.name)       <span class="cm"># 'title'</span>
+<span class="fn">print</span>(soup.title.string)     <span class="cm"># Başlık metni (NavigableString)</span>
+<span class="fn">print</span>(soup.title.parent.name)<span class="cm"># 'head'</span>
+<span class="fn">print</span>(soup.p[<span class="st">"class"</span>])       <span class="cm"># İlk p etiketinin class özelliği</span></code></pre>
+      </div>
+
+      <div class="card">
+        <h3>4) Arama, CSS Seçiciler &amp; Yaygın Görevler (Slaytlardan Tüm Örnekler)</h3>
+        <div class="grid-2">
+          <div>
+            <h4>Tag, Class, Attribute &amp; ID ile Bulma</h4>
+            <pre><code>soup.<span class="fn">find_all</span>(<span class="st">'a'</span>)
+soup.<span class="fn">find</span>(id=<span class="st">"link3"</span>)
+soup.<span class="fn">find_all</span>(<span class="st">"a"</span>, class_=<span class="st">"sister"</span>)
+soup.<span class="fn">find_all</span>(attrs={<span class="st">"data-foo"</span>: <span class="st">"value"</span>})
+soup.<span class="fn">find_all</span>(attrs={<span class="st">"class"</span>: [<span class="st">"mainmenu"</span>, <span class="st">"submenu"</span>]})
+soup.<span class="fn">find_all</span>(id=<span class="st">'nm'</span>, limit=<span class="nm">1</span>)
+
+<span class="cm"># CSS Selector Yöntemleri</span>
+soup.<span class="fn">select</span>(<span class="st">".heading"</span>)          <span class="cm"># class</span>
+soup.<span class="fn">select</span>(<span class="st">"#nm"</span>)               <span class="cm"># id</span>
+soup.<span class="fn">select</span>(<span class="st">"[type]"</span>)            <span class="cm"># attribute</span>
+soup.<span class="fn">select_one</span>(<span class="st">"[name='marks']"</span>)<span class="cm"># ilk eşleşen</span></code></pre>
+          </div>
+          <div>
+            <h4>Yaygın Görevler (Linkler, Metin, Başlıklar, Mail)</h4>
+            <pre><code><span class="cm"># Tüm URL'leri çekme</span>
+<span class="kw">for</span> link <span class="kw">in</span> soup.<span class="fn">find_all</span>(<span class="st">"a"</span>):
+    <span class="fn">print</span>(link.<span class="fn">get</span>(<span class="st">'href'</span>))
+
+<span class="cm"># Sayfadaki tüm metni alma</span>
+<span class="fn">print</span>(soup.<span class="fn">get_text</span>())
+
+<span class="cm"># Tüm etiket isimleri (unique için set() kullan)</span>
+tags = soup.<span class="fn">find_all</span>()
+<span class="fn">print</span>(<span class="fn">set</span>([tag.name <span class="kw">for</span> tag <span class="kw">in</span> tags]))
+
+<span class="cm"># Regex ile tüm başlıklar (h1..h6)</span>
+<span class="kw">import</span> re
+heads = soup.<span class="fn">find_all</span>(re.<span class="fn">compile</span>(<span class="st">'^h[1-6]$'</span>))
+
+<span class="cm"># mailto: linklerinden e-posta çekme</span>
+<span class="kw">for</span> tag <span class="kw">in</span> soup.<span class="fn">find_all</span>(<span class="st">"a"</span>):
+    <span class="kw">if</span> tag.<span class="fn">has_attr</span>(<span class="st">"href"</span>) <span class="kw">and</span> tag[<span class="st">'href'</span>][:<span class="nm">7</span>] == <span class="st">'mailto:'</span>:
+        <span class="fn">print</span>(tag[<span class="st">'href'</span>][<span class="nm">7</span>:])</code></pre>
+          </div>
+        </div>
+        <pre><code><span class="cm"># Özel fonksiyon ile filtreleme (Slayt 22)</span>
+<span class="kw">def</span> <span class="fn">has_class_but_no_id</span>(tag):
+    <span class="kw">return</span> tag.<span class="fn">has_attr</span>(<span class="st">'class'</span>) <span class="kw">and not</span> tag.<span class="fn">has_attr</span>(<span class="st">'id'</span>)
+
+soup.<span class="fn">find_all</span>(has_class_but_no_id)</code></pre>
+      </div>
+
+      <div class="cloze-mount" data-id="scraping-bs4"></div>
+    </section>
+
+    <!-- ==================== BÖLÜM 11: REGULAR EXPRESSIONS ==================== -->
+    <section id="tab-regex" class="tab-section">
+      <div class="section-header">
+        <span class="badge">11. PDF (Vize Sonrası) • Regular Expression</span>
+        <h2>11. Regular Expressions (Regex — Düzenli İfadeler)</h2>
+        <p>Metin içinde arama, bul-değiştir ve girdi doğrulama (validation) için desen (pattern) yazma sanatı.</p>
+      </div>
+
+      <div class="card">
+        <h3>1) 9 Temel Regex Meta-Karakteri (Slaytlardaki Birebir Örnekler)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sembol</th><th>Anlamı</th><th>Slayt Örneği</th><th>Çıktı (Output)</th></tr></thead>
+            <tbody>
+              <tr><td><code>.</code> (Dot)</td><td>Yeni satır (<code>\n</code>) hariç herhangi bir tek karakter</td><td><code>r"b.t"</code> → <code>"bat, bit, but"</code></td><td><code>['bat', 'bit', 'but']</code></td></tr>
+              <tr><td><code>^</code> (Caret)</td><td>Metnin (string) başlangıcını eşler</td><td><code>r"^apple"</code> → <code>"apple pie, apple juice"</code></td><td><code>'apple'</code> (<code>re.search</code>)</td></tr>
+              <tr><td><code>$</code> (Dollar)</td><td>Metnin (string) sonunu eşler</td><td><code>r"banana$"</code> → <code>"apple, banana"</code></td><td><code>'banana'</code> (<code>re.search</code>)</td></tr>
+              <tr><td><code>*</code> (Asterisk)</td><td>Önceki karakterden <strong>0 veya daha fazla</strong></td><td><code>r"ba*n"</code> → <code>"bn, ban, baan, baaan"</code></td><td><code>['bn', 'ban', 'baan', 'baaan']</code></td></tr>
+              <tr><td><code>+</code> (Plus)</td><td>Önceki karakterden <strong>1 veya daha fazla</strong></td><td><code>r"ba+n"</code> → <code>"bn, ban, baan, baaan"</code></td><td><code>['ban', 'baan', 'baaan']</code></td></tr>
+              <tr><td><code>?</code> (Question)</td><td>Önceki karakterden <strong>0 veya 1</strong> kez (opsiyonel)</td><td><code>r"colou?r"</code> → <code>"color, colour, colouur"</code></td><td><code>['color', 'colour']</code></td></tr>
+              <tr><td><code>[]</code> (Brackets)</td><td>Köşeli parantez içindeki herhangi bir tek karakter</td><td><code>r"[aeiou]"</code> → <code>"apple, banana, orange"</code></td><td><code>['a','e','a','a','a','o','a','e']</code></td></tr>
+              <tr><td><code>|</code> (Pipe)</td><td>VEYA (OR) — solundaki veya sağındaki desen</td><td><code>r"apple|banana"</code> → <code>"I have an apple and a banana"</code></td><td><code>'apple'</code> (<code>re.search</code>)</td></tr>
+              <tr><td><code>\</code> (Backslash)</td><td>Özel karakteri kaçırır (escape) veya özel dizi başlatır (<code>\d</code>)</td><td><code>r"\d+"</code> → <code>"There are 10 apples and 20 oranges."</code></td><td><code>['10', '20']</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2) 5 Gerçek Dünya Regex Deseni &amp; Parça Parça Açıklaması</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Amaç</th><th>Pattern (Desen)</th><th>Kritik Parçalar</th></tr></thead>
+            <tbody>
+              <tr><td><strong>📞 Telefon</strong></td><td><code>r"\d{3}-\d{3}-\d{4}"</code></td><td><code>\d</code>: rakam <code>[0-9]</code>, <code>{3}</code>: tam 3 kez, <code>-</code>: tire.</td></tr>
+              <tr><td><strong>📧 E-posta</strong></td><td><code>r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"</code></td><td><code>\.</code>: gerçek nokta, <code>{2,}</code>: en az 2 harf (TLD).</td></tr>
+              <tr><td><strong>📅 Tarih</strong></td><td><code>r"\d{1,2}/\d{1,2}/\d{4}"</code></td><td><code>\d{1,2}</code>: 1 veya 2 rakam (ay/gün), <code>\d{4}</code>: 4 rakam (yıl).</td></tr>
+              <tr><td><strong>🌐 URL</strong></td><td><code>r"(http|https)://[^\s/$.?#].[^\s]*"</code></td><td><code>[^\s/$.?#]</code>: boşluk ve özel semboller hariç; <code>[^\s]*</code>: boşluk olmayan 0+ karakter.</td></tr>
+              <tr><td><strong>🖧 IPv4 Adresi</strong></td><td><code>r"\b(?:\d{1,3}\.){3}\d{1,3}\b"</code></td><td><code>\b</code>: kelime sınırı (word boundary), <code>(?:...)</code>: yakalamayan grup (non-capturing group).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- İNTERAKTİF REGEX LABORATUVARI -->
+      <div class="sim-box">
+        <div class="sim-title">
+          <span>🧪 İnteraktif Regex Test Laboratuvarı (Canlı Dene)</span>
+        </div>
+        <div class="sim-controls">
+          <button class="btn" onclick="setRegexPreset('\\d{3}-\\d{3}-\\d{4}', 'Call me at 123-456-7890 or 987-654-3210.')">📞 Telefon</button>
+          <button class="btn" onclick="setRegexPreset('[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}', 'Contact me at user@example.com or admin@mail.co.uk.')">📧 Email</button>
+          <button class="btn" onclick="setRegexPreset('\\d{1,2}/\\d{1,2}/\\d{4}', 'Meeting scheduled on 12/25/2023 and 01/01/2024.')">📅 Tarih</button>
+          <button class="btn" onclick="setRegexPreset('\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b', 'Server IP: 192.168.1.1, Client IP: 10.0.0.1')">🖧 IPv4</button>
+          <button class="btn" onclick="setRegexPreset('ba+n', 'bn, ban, baan, baaan')">➕ ba+n</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:0.75rem;">
+          <div>
+            <label style="font-weight:700;font-size:0.9rem;">Pattern (Regex):</label>
+            <input type="text" id="regexPatternInput" class="search-bar" style="margin-bottom:0;margin-top:0.25rem;padding:0.6rem;" value="\d{3}-\d{3}-\d{4}" oninput="runRegexLab()">
+          </div>
+          <div>
+            <label style="font-weight:700;font-size:0.9rem;">Test Metni (Text):</label>
+            <input type="text" id="regexTextInput" class="search-bar" style="margin-bottom:0;margin-top:0.25rem;padding:0.6rem;" value="Call me at 123-456-7890 or 987-654-3210." oninput="runRegexLab()">
+          </div>
+        </div>
+        <div id="regexLabOutput" class="alert" style="margin:0;"></div>
+      </div>
+
+      <div class="cloze-mount" data-id="regex-patterns"></div>
+    </section>
+
+    <!-- ==================== BÖLÜM 12: MACHINE LEARNING & NEURAL NETWORKS ==================== -->
+    <section id="tab-ml" class="tab-section">
+      <div class="section-header">
+        <span class="badge">12. PDF (Vize Sonrası) • Introduction to Machine Learning</span>
+        <h2>12. Makine Öğrenmesi, Perceptron, Back-Propagation &amp; Keras</h2>
+        <p>Sınıflandırma, Confusion Matrix, Doğrusal Sınıflandırıcı, XOR problemi, Aktivasyon Fonksiyonları, Geri Yayılım ve Overfitting.</p>
+      </div>
+
+      <div class="card">
+        <h3>1) Big Data, ML Görevleri &amp; Veri Bölme</h3>
+        <ul>
+          <li><strong>Veri Odaklı (Data-Driven):</strong> Model parametreleri eğitim (<em>training</em>) verisinden öğrenilir.</li>
+          <li><strong>4 Temel Görev:</strong> Clustering (Kümeleme), Classification (Sınıflandırma), Regression (Regresyon), Object Detection (Nesne Tespiti).</li>
+          <li><strong>Train / Test Bölünmesi:</strong> Verinin <strong>%70–80'i eğitim (training)</strong>, <strong>%20–30'u test (testing)</strong> için ayrılır.</li>
+          <li><strong>Yaygın Veri Setleri (UCI ML Repo):</strong> MNIST, Iris, Wine, Caltech-101.</li>
+          <li><strong>Multi-class Classifier:</strong> Çok sınıflı çıktılar one-hot vektör olarak döner (ör. 5 sınıf için <code>[1, 0, 0, 0, 0]</code>).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>2) Performans Ölçümü: Confusion Matrix &amp; Accuracy</h3>
+        <p><strong>Accuracy Formülü:</strong> <code>Accuracy = (TN + TP) / (TN + FP + TP + FN)</code></p>
+        <div class="sim-box" style="margin:1rem 0;">
+          <div class="sim-title"><span>🧮 İnteraktif Confusion Matrix &amp; Accuracy Hesaplayıcı</span></div>
+          <div class="sim-controls">
+            <label>TP: <input type="number" id="cmTP" value="45" min="0" style="width:65px;padding:0.3rem;" oninput="updateCM()"></label>
+            <label>TN: <input type="number" id="cmTN" value="40" min="0" style="width:65px;padding:0.3rem;" oninput="updateCM()"></label>
+            <label>FP: <input type="number" id="cmFP" value="5" min="0" style="width:65px;padding:0.3rem;" oninput="updateCM()"></label>
+            <label>FN: <input type="number" id="cmFN" value="10" min="0" style="width:65px;padding:0.3rem;" oninput="updateCM()"></label>
+          </div>
+          <div id="cmOutput" class="alert" style="margin:0;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3) Doğrusal Sınıflandırıcı (Linear Classifier) &amp; Perceptron Algoritması</h3>
+        <p>2D özellik vektörlerinde doğrusal sınıflandırıcı bir doğrudur: <code>ax + by + c = 0</code> → <code>w1·x1 + w2·x2 + w0 = 0</code> → Matris formunda <code>WX = 0</code> (<code>W = [w1, w2, w0]</code>, <code>X = [x1, x2, 1]'</code>).</p>
+        <p><strong>Eşik Fonksiyonu (Threshold):</strong> <code>f(g(X)) = 1</code> eğer <code>g(X) &gt;= 0</code>, aksi halde <code>0</code>. Öğrenme oranı <strong>η (eta)</strong> genelde <code>0.001</code> ile <code>0.01</code> arası seçilir.</p>
+        <p><strong>Ağırlık Güncelleme Kuralı:</strong> <code>delta = Y_target - Y_predict</code> ve <code>W = W + η · delta · X'</code>. Eğitim bittikten sonra sadece öğrenilen katsayıları (<code>W</code>) saklamak yeterlidir.</p>
+        <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+X1 = np.<span class="fn">array</span>([[<span class="nm">0</span>,<span class="nm">0</span>,<span class="nm">0</span>],[<span class="nm">0</span>,<span class="nm">0</span>,<span class="nm">1</span>],[<span class="nm">0</span>,<span class="nm">1</span>,<span class="nm">0</span>],[<span class="nm">0</span>,<span class="nm">1</span>,<span class="nm">1</span>],[<span class="nm">1</span>,<span class="nm">0</span>,<span class="nm">0</span>],[<span class="nm">1</span>,<span class="nm">0</span>,<span class="nm">1</span>],[<span class="nm">1</span>,<span class="nm">1</span>,<span class="nm">0</span>],[<span class="nm">1</span>,<span class="nm">1</span>,<span class="nm">1</span>]])
+y = [<span class="nm">1</span>, <span class="nm">1</span>, <span class="nm">1</span>, <span class="nm">1</span>, <span class="nm">0</span>, <span class="nm">0</span>, <span class="nm">0</span>, <span class="nm">0</span>]
+X = [np.<span class="fn">append</span>(x, <span class="nm">1</span>) <span class="kw">for</span> x <span class="kw">in</span> X1]
+eta, w, e = <span class="nm">0.01</span>, np.random.<span class="fn">rand</span>(<span class="nm">4</span>), <span class="nm">1</span>
+
+<span class="kw">while</span> e > <span class="nm">0</span>:
+    e = <span class="nm">0</span>
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">0</span>, <span class="fn">len</span>(X)):
+        v = np.<span class="fn">matmul</span>(w, X[i])
+        y_pred = <span class="nm">1</span> <span class="kw">if</span> v > <span class="nm">0</span> <span class="kw">else</span> <span class="nm">0</span>
+        delta = y[i] - y_pred
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">0</span>, <span class="fn">len</span>(w)):
+            w[j] = w[j] + eta * delta * X[i][j]
+        e = e + delta * delta</code></pre>
+      </div>
+
+      <div class="card">
+        <h3>4) XOR Problemi, Çok Katmanlı Ağlar (MLP) &amp; Aktivasyon Fonksiyonları</h3>
+        <p><strong>Doğrusal Ayrılamayan (Nonlinearly Separable) Problem:</strong> XOR doğruluk tablosundaki noktalar tek bir düz çizgiyle ayrılamaz; bunun için doğrusal olmayan ayırıcı ve <strong>Multi-layer Neural Network</strong> (Input Layer → Hidden Layer → Output Layer) gerekir. Her nöron önce iç çarpım alır (<code>DP_j = Σ x_i · w_ij</code>), sonra aktivasyon fonksiyonundan geçirir (<code>y_j = f(DP_j)</code>).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Aktivasyon Fonksiyonu</th><th>Formülü</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Sigmoid</strong></td><td><code>σ(x) = 1 / (1 + e^(-x))</code></td></tr>
+              <tr><td><strong>tanh</strong></td><td><code>tanh(x)</code> (−1 ile +1 arası)</td></tr>
+              <tr><td><strong>ReLU</strong></td><td><code>max(0, x)</code></td></tr>
+              <tr><td><strong>Leaky ReLU</strong></td><td><code>max(0.1x, x)</code></td></tr>
+              <tr><td><strong>Maxout</strong></td><td><code>max(w₁ᵀx + b₁, w₂ᵀx + b₂)</code></td></tr>
+              <tr><td><strong>ELU</strong></td><td><code>x</code> (eğer <code>x ≥ 0</code>), <code>α(eˣ − 1)</code> (eğer <code>x &lt; 0</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>5) Back-Propagation (Geri Yayılım), Keras FNN &amp; Underfitting/Overfitting</h3>
+        <ul>
+          <li><strong>Back-Propagation Adımları:</strong> 1) Ağırlıkları rastgele başlat → 2) İleri besleme ile <code>DP_j</code> ve <code>y_j</code> hesapla → 3) Çıkış katmanı hatası: <code>δ_j = (t_j - y_j) f'(DP_j)</code> → 4) Gizli katmana hata yayılımı: <code>δ_j = (Σ_k δ_k w_{k,j}) f'(DP_j)</code> → 5) Ağırlık güncelleme: <code>w' = w + η · delta · input</code>.</li>
+          <li><strong>Keras:</strong> Python ile yazılmış, <strong>TensorFlow</strong> üzerinde çalışan Deep Learning API'sidir (diğer araçlar: PyTorch, TensorFlow).</li>
+          <li><strong>Underfitting vs Overfitting:</strong> Karmaşık veride çok basit model (ör. doğrusal sınıflandırıcı) kullanırsan <strong>Underfitting</strong> olur (hem eğitim hem test kötü). Çok derin ağı yetersiz örnek sayısıyla eğitirsen <strong>Overfitting</strong> olur (eğitim başarısı çok yüksek, test başarısı kötü).</li>
+        </ul>
+        <pre><code><span class="cm"># Keras: Feed-forward Neural Network (FNN) - Slayt 33</span>
+model = <span class="fn">Sequential</span>()
+model.<span class="fn">add</span>(<span class="fn">Dense</span>(<span class="nm">512</span>, activation=<span class="st">'relu'</span>, input_shape=(<span class="nm">784</span>,)))
+model.<span class="fn">add</span>(<span class="fn">Dense</span>(<span class="nm">512</span>, activation=<span class="st">'relu'</span>))
+model.<span class="fn">add</span>(<span class="fn">Dense</span>(<span class="nm">10</span>, activation=<span class="st">'softmax'</span>))
+model.<span class="fn">summary</span>()
+
+model.<span class="fn">compile</span>(loss=<span class="st">'categorical_crossentropy'</span>,
+              optimizer=tf.keras.optimizers.<span class="fn">Adam</span>(learning_rate=<span class="nm">0.01</span>),
+              metrics=[<span class="st">'accuracy'</span>])
+
+history = model.<span class="fn">fit</span>(x_train, y_train, batch_size=batch_size,
+                    epochs=epochs, verbose=<span class="nm">1</span>,
+                    validation_data=(x_test, y_test))
+
+score = model.<span class="fn">evaluate</span>(x_test, y_test, verbose=<span class="nm">0</span>)
+<span class="fn">print</span>(<span class="st">'Test loss:'</span>, score[<span class="nm">0</span>])
+<span class="fn">print</span>(<span class="st">'Test accuracy:'</span>, score[<span class="nm">1</span>])</code></pre>
+      </div>
+
+      <div class="cloze-mount" data-id="ml-keras"></div>
+    </section>
+
     <!-- ==================== BÖLÜM 6: SÖZLÜK ==================== -->
     <section id="tab-glossary" class="tab-section">
       <div class="section-header">
-        <span class="badge">Hızlı Sözlük</span>
-        <h2>6. Slaytlardaki İngilizce Terimler ve Basit Açıklamaları</h2>
+        <span class="badge">Hızlı Sözlük (12 PDF)</span>
+        <h2>Slaytlardaki İngilizce Terimler ve Basit Açıklamaları</h2>
         <p>Sınavda İngilizce soruları okurken takılmaman için tüm anahtar kelimelerin en sade Türkçe karşılıkları.</p>
       </div>
 
-      <input type="text" id="glossarySearch" class="search-bar" placeholder="🔍 Kelime ara... (Örn: persistent, truncate, seek, cavity, sticky, bind)" oninput="filterGlossary()">
+      <div class="filter-pills">
+        <button class="btn btn-primary" id="gCat-all" onclick="setGlossaryCat('all', this)">📚 Tümü</button>
+        <button class="btn" id="gCat-midterm" onclick="setGlossaryCat('midterm', this)">📘 Vize (1–5. PDF)</button>
+        <button class="btn" id="gCat-final" onclick="setGlossaryCat('final', this)">🚀 Vize Sonrası (6–12. PDF)</button>
+      </div>
+
+      <input type="text" id="glossarySearch" class="search-bar" placeholder="🔍 Kelime ara... (Örn: persistent, outlier, loc, prettify, overfitting, non-capturing)" oninput="filterGlossary()">
 
       <div class="table-wrap">
         <table>
@@ -1353,9 +2149,15 @@ frame1.<span class="fn">pack</span>(side=LEFT)
     <!-- ==================== BÖLÜM 7: QUIZ ==================== -->
     <section id="tab-quiz" class="tab-section">
       <div class="section-header">
-        <span class="badge">Sınav Проvası</span>
-        <h2>7. Kendini Test Et (10 Klasik Vize Sorusu)</h2>
-        <p>Şıklara tıklayarak cevabını ve neden doğru olduğunu hemen görebilirsin.</p>
+        <span class="badge">Sınav Provası (20 Soru)</span>
+        <h2>Kendini Test Et (Vize + Vize Sonrası)</h2>
+        <p>İster sadece Vize Sonrası konuları seç, ister tüm 12 PDF'ten karma çöz!</p>
+      </div>
+
+      <div class="filter-pills">
+        <button class="btn btn-primary" id="qCat-all" onclick="setQuizCat('all', this)">📚 Tümü (20 Soru)</button>
+        <button class="btn" id="qCat-midterm" onclick="setQuizCat('midterm', this)">📘 Sadece Vize (10 Soru)</button>
+        <button class="btn" id="qCat-final" onclick="setQuizCat('final', this)">🚀 Sadece Vize Sonrası (10 Soru)</button>
       </div>
 
       <div id="quizContainer"></div>
@@ -1541,45 +2343,75 @@ frame1.<span class="fn">pack</span>(side=LEFT)
       }
     }
 
-    // 7. Kelime Sözlüğü
+    // 7. Kelime Sözlüğü (Vize + Vize Sonrası)
     const glossaryTerms = [
-      ["Transient", "Geçici", "Program kapanınca içindeki bütün verilerin RAM'den uçup gitmesi."],
-      ["Persistent / Persistence", "Kalıcı / Kalıcılık", "Verilerin dosyaya veya veritabanına kaydedilip program kapansa bile silinmemesi."],
-      ["File Pointer", "Dosya İmleci", "Dosyanın içinde o an kaçıncı harfte olduğumuzu gösteren görünmez ok."],
-      ["Overwrite / Truncate", "Üzerine Yazmak / Sıfırlamak", "'w' modunda dosya açıldığında içindeki eski yazıların komple silinmesi."],
-      ["Append ('a')", "Sona Eklemek", "Eski yazıları silmeden, dosyanın en sonuna yeni yazı eklemek."],
-      ["Seek (offset, whence)", "Konuma Gitmek", "Dosya imlecini istediğin harfe (0:baştan, 1:bulunduğu yerden, 2:sondan) taşımak."],
-      ["Binary Mode ('rb', 'wb')", "İkili Mod", "Yazı olmayan dosyaları (resim, zip) bayt olarak okuma/yazma modu."],
-      ["Relative Path", "Göreceli Yol", "Şu an bulunduğun klasörden başlayan kısa dosya adresi."],
-      ["Absolute Path", "Tam / Mutlak Yol", "Bilgisayarın en kök dizininden (C:\\ veya /) başlayan tam adres."],
-      ["Shelve", "Dosya Tabanlı Sözlük", "Python sözlüğünü (Key -> Value) bilgisayara kalıcı dosya olarak kaydeden modül."],
-      ["Parse-time Error", "Yazım Hatası (SyntaxError)", "Kodu yanlış yazdığın için programın daha çalışmadan verdiği hata."],
-      ["Exception", "Çalışma Zamanı Hatası", "Program çalışırken çıkan beklenmedik hata (Örn: 0'a bölme)."],
-      ["Raise", "Hata Fırlatmak", "Kod içinde bilerek kendi elimizle hata/alarm üretmek."],
-      ["GUI / TUI", "Görsel Arayüz / Metin Arayüzü", "Pencereli-butonlu ekran (GUI) vs Sadece yazı yazılan siyah konsol ekranı (TUI)."],
-      ["Widget", "Görsel Bileşen (Lego Parçası)", "Pencereye koyduğumuz buton, yazı kutusu, liste gibi araçların her biri."],
-      ["Root Window", "Ana Pencere", "Tk() ile açılan en dıştaki ana çerçeve. Her programda 1 tane olur."],
-      ["Geometry Manager", "Yerleşim Yöneticisi", "Butonları ekrana dizme yöntemi: Pack (alt alta/yan yana), Grid (tablo), Place (koordinat)."],
-      ["Cavity", "Sahipsiz Boş Alan", "Pencerenin içinde henüz hiçbir butonun kullanmadığı boşluk."],
-      ["Sticky (N, S, E, W)", "Yapışma Yönü", "Grid tablosunda butonun kutunun hangi kenarına (Üst, Alt, Sağ, Sol) yaslanacağı."],
-      ["Event & Binding", "Olay ve Bağlama", "Fare tıklaması gibi bir olayı (Event), widget.bind() ile bir fonksiyona bağlamak."]
+      ["Transient", "Geçici", "Program kapanınca içindeki bütün verilerin RAM'den uçup gitmesi.", "midterm"],
+      ["Persistent / Persistence", "Kalıcı / Kalıcılık", "Verilerin dosyaya veya veritabanına kaydedilip program kapansa bile silinmemesi.", "midterm"],
+      ["File Pointer", "Dosya İmleci", "Dosyanın içinde o an kaçıncı harfte olduğumuzu gösteren görünmez ok.", "midterm"],
+      ["Overwrite / Truncate", "Üzerine Yazmak / Sıfırlamak", "'w' modunda dosya açıldığında içindeki eski yazıların komple silinmesi.", "midterm"],
+      ["Append ('a')", "Sona Eklemek", "Eski yazıları silmeden, dosyanın en sonuna yeni yazı eklemek.", "midterm"],
+      ["Seek (offset, whence)", "Konuma Gitmek", "Dosya imlecini istediğin harfe (0:baştan, 1:bulunduğu yerden, 2:sondan) taşımak.", "midterm"],
+      ["Binary Mode ('rb', 'wb')", "İkili Mod", "Yazı olmayan dosyaları (resim, zip) bayt olarak okuma/yazma modu.", "midterm"],
+      ["Relative Path", "Göreceli Yol", "Şu an bulunduğun klasörden başlayan kısa dosya adresi.", "midterm"],
+      ["Absolute Path", "Tam / Mutlak Yol", "Bilgisayarın en kök dizininden (C:\\ veya /) başlayan tam adres.", "midterm"],
+      ["Shelve", "Dosya Tabanlı Sözlük", "Python sözlüğünü (Key -> Value) bilgisayara kalıcı dosya olarak kaydeden modül.", "midterm"],
+      ["Parse-time Error", "Yazım Hatası (SyntaxError)", "Kodu yanlış yazdığın için programın daha çalışmadan verdiği hata.", "midterm"],
+      ["Exception", "Çalışma Zamanı Hatası", "Program çalışırken çıkan beklenmedik hata (Örn: 0'a bölme).", "midterm"],
+      ["Raise", "Hata Fırlatmak", "Kod içinde bilerek kendi elimizle hata/alarm üretmek.", "midterm"],
+      ["GUI / TUI", "Görsel Arayüz / Metin Arayüzü", "Pencereli-butonlu ekran (GUI) vs Sadece yazı yazılan siyah konsol ekranı (TUI).", "midterm"],
+      ["Widget", "Görsel Bileşen (Lego Parçası)", "Pencereye koyduğumuz buton, yazı kutusu, liste gibi araçların her biri.", "midterm"],
+      ["Root Window", "Ana Pencere", "Tk() ile açılan en dıştaki ana çerçeve. Her programda 1 tane olur.", "midterm"],
+      ["Geometry Manager", "Yerleşim Yöneticisi", "Butonları ekrana dizme yöntemi: Pack (alt alta/yan yana), Grid (tablo), Place (koordinat).", "midterm"],
+      ["Cavity", "Sahipsiz Boş Alan", "Pencerenin içinde henüz hiçbir butonun kullanmadığı boşluk.", "midterm"],
+      ["Sticky (N, S, E, W)", "Yapışma Yönü", "Grid tablosunda butonun kutunun hangi kenarına (Üst, Alt, Sağ, Sol) yaslanacağı.", "midterm"],
+      ["Event & Binding", "Olay ve Bağlama", "Fare tıklaması gibi bir olayı (Event), widget.bind() ile bir fonksiyona bağlamak.", "midterm"],
+      ["Virtual Environment (venv)", "Sanal Ortam", "Her proje için bağımlılıkları izole eden ayrı Python çalışma alanı.", "final"],
+      ["Pseudocode", "Sözde Kod", "Bilgisayarın çalıştırmadığı, algoritmayı planlamak için yazılan gayriresmî kod.", "final"],
+      ["Program Control", "Program Akış Kontrolü", "Komutların hangi sırayla çalıştırılacağını belirlemek (Sequence, Selection, Iteration).", "final"],
+      ["Design Pattern (Creational / Structural / Behavioral)", "Tasarım Deseni", "Yaygın yazılım tasarım sorunlarına karşı yeniden kullanılabilir çözüm şablonları.", "final"],
+      ["Regression Testing", "Regresyon Testi", "Yeni kod değişikliğinin eski çalışan özellikleri bozup bozmadığını kontrol eden test.", "final"],
+      ["EDA (Exploratory Data Analysis)", "Keşifsel Veri Analizi", "Veriyi modellemeden önce özetleme, görselleştirme, eksik ve aykırı değerleri bulma süreci.", "final"],
+      ["Outlier", "Aykırı Değer", "Veri setindeki genel dağılımdan aşırı sapan uç değer.", "final"],
+      ["Homogeneous dtype", "Tek Tip Veri", "NumPy dizilerindeki tüm elemanların aynı veri tipinde (int, float vb.) olma zorunluluğu.", "final"],
+      ["Series vs DataFrame", "1D Seri vs 2D Tablo", "Pandas'ta Series tek boyutlu etiketli dizi; DataFrame ise satır-sütunlu 2D tablodur.", "final"],
+      ["loc vs iloc", "Etiket vs İndeks Seçimi", "loc isim/etiket ile, iloc ise tam sayı sıra numarası (0, 1, 2) ile seçim yapar.", "final"],
+      ["inplace=True", "Yerinde Değiştir", "Pandas işleminin yeni kopya döndürmeden mevcut DataFrame'i kalıcı değiştirmesi.", "final"],
+      ["Figure vs Axes", "Tuval vs Eksen Alanı", "Matplotlib'te Figure tüm grafiği tutan dış çerçeve, Axes verinin çizildiği alandır.", "final"],
+      ["Parser (html.parser / lxml / html5lib)", "Ayrıştırıcı", "HTML/XML metnini BeautifulSoup'un gezebileceği ağaç yapısına çeviren motor.", "final"],
+      ["NavigableString", "Gezilebilir Metin", "BeautifulSoup'ta bir HTML etiketinin içindeki ham metin (.string ile alınır).", "final"],
+      ["Non-capturing Group (?:...)", "Yakalamayan Grup", "Regex'te desenleri gruplayıp tekrarlatan ama ayrı çıktı grubu olarak tutmayan yapı.", "final"],
+      ["Word Boundary (\\b)", "Kelime Sınırı", "Regex'te kelimenin başı veya sonu ile eşleşen sınır belirteci.", "final"],
+      ["Confusion Matrix", "Karmaşıklık Matrisi", "TP, FP, FN, TN değerleriyle sınıflandırma başarısını özetleyen tablo.", "final"],
+      ["Learning Rate (η)", "Öğrenme Oranı", "Perceptron/BP'de ağırlıkların her adımda ne kadar güncelleneceğini belirleyen katsayı.", "final"],
+      ["Back-Propagation", "Geri Yayılım", "Çıkış hatasını geriye doğru gizli katmanlara yayarak ağırlıkları güncelleme algoritması.", "final"],
+      ["Underfitting vs Overfitting", "Eksik vs Aşırı Öğrenme", "Çok basit model veriyi öğrenemez (Underfit); çok karmaşık model az veriyi ezberler (Overfit).", "final"]
     ];
+
+    let glossaryCat = 'all';
+    function setGlossaryCat(cat, btn) {
+      glossaryCat = cat;
+      document.querySelectorAll('[id^="gCat-"]').forEach(b => b.classList.remove('btn-primary'));
+      btn.classList.add('btn-primary');
+      filterGlossary();
+    }
 
     function renderGlossary(filter = '') {
       const tbody = document.getElementById('glossaryBody');
       const q = filter.toLowerCase();
       tbody.innerHTML = glossaryTerms
-        .filter(([en, tr, desc]) => en.toLowerCase().includes(q) || tr.toLowerCase().includes(q) || desc.toLowerCase().includes(q))
-        .map(([en, tr, desc]) => `<tr><td><strong>${en}</strong></td><td><span class="term">${tr}</span></td><td>${desc}</td></tr>`)
+        .filter(([en, tr, desc, cat]) => (glossaryCat === 'all' || cat === glossaryCat) &&
+          (en.toLowerCase().includes(q) || tr.toLowerCase().includes(q) || desc.toLowerCase().includes(q)))
+        .map(([en, tr, desc, cat]) => `<tr><td><strong>${en}</strong> <span style="font-size:0.75rem;opacity:0.7;">(${cat === 'midterm' ? 'Vize' : 'Final'})</span></td><td><span class="term">${tr}</span></td><td>${desc}</td></tr>`)
         .join('');
     }
     function filterGlossary() {
       renderGlossary(document.getElementById('glossarySearch').value);
     }
 
-    // 8. Quiz
+    // 8. Quiz (10 Vize + 10 Vize Sonrası = 20 Soru)
     const quizData = [
       {
+        cat: "midterm",
         q: "1. İçinde önemli notların olduğu 'notlar.txt' dosyasını open('notlar.txt', 'w') ile açarsan ne olur?",
         opts: [
           "Hata verir, dosya zaten var der.",
@@ -1591,6 +2423,7 @@ frame1.<span class="fn">pack</span>(side=LEFT)
         exp: "'w' (Write) modu acımasızdır! Dosya zaten varsa içindeki her şeyi siler (overwrites/truncates). Silmeden eklemek için 'a' (Append) kullanılır."
       },
       {
+        cat: "midterm",
         q: "2. file.seek(10, 1) komutu ne yapar?",
         opts: [
           "Dosyanın en başından 10 harf ileri gider.",
@@ -1602,12 +2435,14 @@ frame1.<span class="fn">pack</span>(side=LEFT)
         exp: "İkinci sayı (whence) 0 ise en baştan, 1 ise şu anki yerden (current position), 2 ise en sondan sayar."
       },
       {
+        cat: "midterm",
         q: "3. Hem okuma hem yazma yapan ama dosya bilgisayarda yoksa YENİ OLUŞTURMAYAN mod hangisidir?",
         opts: ["w+", "a+", "r+", "rb"],
         ans: 2,
         exp: "'r+' okuma ve güncelleme modudur; imleç baştadır ve dosya yoksa hata verir (yeni oluşturmaz)."
       },
       {
+        cat: "midterm",
         q: "4. shelve.open('veriler', 'c') komutundaki 'c' ne anlama gelir?",
         opts: [
           "Sadece okuma modunda aç",
@@ -1619,6 +2454,7 @@ frame1.<span class="fn">pack</span>(side=LEFT)
         exp: "'c' harfi Create (yoksa oluştur, varsa okuma/yazma için aç) demektir."
       },
       {
+        cat: "midterm",
         q: "5. try - except - else - finally yapısında 'else' bloğu ne zaman çalışır?",
         opts: [
           "try içinde hata çıktığında",
@@ -1630,12 +2466,14 @@ frame1.<span class="fn">pack</span>(side=LEFT)
         exp: "'else' bloğu yalnızca try içindeki kodlar hatasız (no exceptions) tamamlandığında çalışır. Her zaman çalışan 'finally'dir."
       },
       {
+        cat: "midterm",
         q: "6. Tkinter'da kullanıcının Entry (yazı kutusu) içine yazdığı metni okumak için hangi komut kullanılır?",
         opts: ["entry.read()", "entry.value()", "entry.get()", "entry.take()"],
         ans: 2,
         exp: "Tkinter'da kutuların içindeki değeri almak için her zaman .get() metodu kullanılır!"
       },
       {
+        cat: "midterm",
         q: "7. pack() kullanırken bir butonun penceredeki tüm boş alanı sahiplenip hem enine hem boyuna doldurması için ne yazılır?",
         opts: [
           "sticky=W+E+N+S",
@@ -1647,12 +2485,14 @@ frame1.<span class="fn">pack</span>(side=LEFT)
         exp: "expand=True boşluğu (cavity) sahiplenir, fill=BOTH ise hem yatay hem dikey doldurur."
       },
       {
+        cat: "midterm",
         q: "8. Farklı ekran boyutlarında bozulduğu için hocanın 'kullanmaktan kaçının (avoid)' dediği yerleşim yöntemi hangisidir?",
         opts: ["Pack", "Grid", "Place", "Frame"],
         ans: 2,
         exp: "Place kesin piksel koordinatları kullandığı için farklı ekran çözünürlüklerinde bozulur."
       },
       {
+        cat: "midterm",
         q: "9. Bir butona veya etikete farenin SAĞ tuşuyla tıklanmasını yakalamak için ne yazılır?",
         opts: [
           'label.bind("<Button-1>", fonk)',
@@ -1664,6 +2504,7 @@ frame1.<span class="fn">pack</span>(side=LEFT)
         exp: "<Button-1> Sol tık, <Button-2> Orta tık, <Button-3> ise Sağ tıktır."
       },
       {
+        cat: "midterm",
         q: "10. Bir klasördeki elemanın 'dosya mı yoksa klasör mü' olduğunu anlamak için hangi komutlar kullanılır?",
         opts: [
           "os.getcwd() ve os.getpid()",
@@ -1673,24 +2514,130 @@ frame1.<span class="fn">pack</span>(side=LEFT)
         ],
         ans: 1,
         exp: "isfile() dosya mı diye, isdir() ise klasör (directory) mü diye kontrol eder."
+      },
+      {
+        cat: "final",
+        q: "11. Böhm ve Jacopini'ye göre tüm programları yazmak için gereken 3 kontrol yapısı hangileridir?",
+        opts: [
+          "Class, Object, Method",
+          "Sequence, Selection, Iteration",
+          "Try, Except, Finally",
+          "Pack, Grid, Place"
+        ],
+        ans: 1,
+        exp: "Sequence (sıralı), Selection (if/elif/else) ve Iteration (for/while/case) yeterlidir; bunlar stacking ve nesting ile birleştirilir."
+      },
+      {
+        cat: "final",
+        q: "12. Aşağıdaki GoF tasarım desenlerinden hangisi CREATIONAL (Yaratımsal) kategorisindedir?",
+        opts: ["Observer", "Adapter", "Singleton", "Decorator"],
+        ans: 2,
+        exp: "Creational desenler: Singleton, Factory, Abstract Factory, Builder, Prototype. (Adapter/Decorator Structural, Observer Behavioral'dır.)"
+      },
+      {
+        cat: "final",
+        q: "13. Python'daki docstring örneklerinin beklenen çıktıyı verip vermediğini kontrol eden test modülü hangisidir?",
+        opts: ["Pytest", "Selenium", "doctest", "Coverage.py"],
+        ans: 2,
+        exp: "doctest modülü docstring içindeki örnekleri çalıştırıp doğrular."
+      },
+      {
+        cat: "final",
+        q: "14. NumPy dizilerinin Python listelerinden temel farkı ve avantajı nedir?",
+        opts: [
+          "Her tipten veriyi aynı anda tutar ve dinamik boyutludur.",
+          "Sabit boyutlu, tek tipli (homogeneous) ve C hızında bellek dostudur.",
+          "Sadece 1 boyutlu veriler için çalışır.",
+          "Sadece web scraping için kullanılır."
+        ],
+        ans: 1,
+        exp: "NumPy dizileri fixed size ve homogeneous dtype yapısındadır; C dilinde optimize edildiği için çok hızlıdır ve az bellek harcar."
+      },
+      {
+        cat: "final",
+        q: "15. Pandas'ta DataFrame'deki eksik (NaN) değerleri belirli bir değerle DOLDURMAK için hangi metot kullanılır?",
+        opts: ["dropna()", "fillna()", "reset_index()", "nunique()"],
+        ans: 1,
+        exp: "dropna() eksik satırları siler, fillna() ise belirtilen değerle doldurur."
+      },
+      {
+        cat: "final",
+        q: "16. Matplotlib'te çizilen grafiği resim dosyası olarak kaydetmek için hangi komut kullanılır?",
+        opts: ["plt.show()", "plt.tight_layout()", "plt.savefig()", "plt.legend()"],
+        ans: 2,
+        exp: "Workflow sırasına göre önce plt.savefig() ile kaydedilir, sonra plt.show() ile ekranda gösterilir."
+      },
+      {
+        cat: "final",
+        q: "17. BeautifulSoup parser'larından hangisi 'bir web tarayıcısı gibi ayrıştırır, aşırı esnektir ve geçerli HTML5 üretir ama çok yavaştır'?",
+        opts: ["html.parser", "lxml", "lxml-xml", "html5lib"],
+        ans: 3,
+        exp: "html5lib çok yavaştır ama en esnek parser'dır ve tarayıcı gibi valid HTML5 üretir."
+      },
+      {
+        cat: "final",
+        q: "18. Regex'te r'ba+n' deseni 'bn, ban, baan, baaan' metninde hangilerini eşler?",
+        opts: [
+          "['bn', 'ban', 'baan', 'baaan']",
+          "['ban', 'baan', 'baaan']",
+          "['bn']",
+          "['ban']"
+        ],
+        ans: 1,
+        exp: "'+' kendinden önceki karakterin 1 veya daha fazla tekrarını ister; bu yüzden 'bn' eşleşmez."
+      },
+      {
+        cat: "final",
+        q: "19. Bir makine öğrenmesi modelinde Accuracy formülü hangisidir?",
+        opts: [
+          "(TP + FP) / (TP + TN + FP + FN)",
+          "(TN + TP) / (TN + FP + TP + FN)",
+          "(TP + FN) / (TN + FP)",
+          "TP / (TP + FP)"
+        ],
+        ans: 1,
+        exp: "Accuracy doğru tahminlerin (TP + TN) tüm tahminlere (TN + FP + TP + FN) oranıdır."
+      },
+      {
+        cat: "final",
+        q: "20. Derin bir sinir ağını çok az sayıda eğitim örneğiyle eğitirsek eğitim başarısı yüksek ama test başarısı düşük olur. Bu durum nedir?",
+        opts: ["Underfitting", "Overfitting", "Linearly Separable", "Regression"],
+        ans: 1,
+        exp: "Model eğitim verisini ezberlediği için test verisinde kötü performans gösterir; buna Overfitting (aşırı öğrenme) denir."
       }
     ];
 
+    let quizCat = 'all';
     let userAnswers = {};
+
+    function setQuizCat(cat, btn) {
+      quizCat = cat;
+      document.querySelectorAll('[id^="qCat-"]').forEach(b => b.classList.remove('btn-primary'));
+      btn.classList.add('btn-primary');
+      userAnswers = {};
+      renderQuiz();
+    }
+
+    function getFilteredQuiz() {
+      return quizData
+        .map((item, idx) => ({ ...item, origIdx: idx }))
+        .filter(item => quizCat === 'all' || item.cat === quizCat);
+    }
 
     function renderQuiz() {
       const container = document.getElementById('quizContainer');
-      container.innerHTML = quizData.map((item, qIdx) => `
-        <div class="card" id="qcard-${qIdx}">
-          <h4>${item.q}</h4>
+      const items = getFilteredQuiz();
+      container.innerHTML = items.map((item) => `
+        <div class="card" id="qcard-${item.origIdx}">
+          <h4><span class="term" style="font-size:0.75rem;margin-right:0.4rem;">${item.cat === 'midterm' ? 'Vize' : 'Final'}</span> ${item.q}</h4>
           <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:0.75rem;">
             ${item.opts.map((opt, oIdx) => `
-              <button class="btn" style="text-align:left;" id="qbtn-${qIdx}-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})">
+              <button class="btn" style="text-align:left;" id="qbtn-${item.origIdx}-${oIdx}" onclick="answerQuiz(${item.origIdx}, ${oIdx})">
                 ${String.fromCharCode(65 + oIdx)}) ${opt}
               </button>
             `).join('')}
           </div>
-          <div id="qexp-${qIdx}" class="alert" style="display:none;margin-top:0.75rem;"></div>
+          <div id="qexp-${item.origIdx}" class="alert" style="display:none;margin-top:0.75rem;"></div>
         </div>
       `).join('');
       updateQuizScore();
@@ -1719,9 +2666,10 @@ frame1.<span class="fn">pack</span>(side=LEFT)
     }
 
     function updateQuizScore() {
-      const total = quizData.length;
-      const answered = Object.keys(userAnswers).length;
-      const correct = Object.entries(userAnswers).filter(([q, a]) => quizData[q].ans === a).length;
+      const items = getFilteredQuiz();
+      const total = items.length;
+      const answered = items.filter(i => userAnswers[i.origIdx] !== undefined).length;
+      const correct = items.filter(i => userAnswers[i.origIdx] === i.ans).length;
       document.getElementById('quizScoreText').textContent =
         `Netin: ${correct} Doğru / ${total} Soru (Çözülen: ${answered}/${total})`;
     }
@@ -1731,10 +2679,322 @@ frame1.<span class="fn">pack</span>(side=LEFT)
       renderQuiz();
     }
 
+    // 9. İnteraktif Kod Tamamlama (Boşluk Doldurma: Kelime & Cümle Modu)
+    const clozeChallenges = {
+      "algo-venv": {
+        title: "🧩 Kod Tamamlama: Sanal Ortam & Bağımlılık Yönetimi (PDF 6)",
+        desc: "Sanal ortam oluşturma, macOS'ta aktifleştirme ve mevcut paketleri requirements.txt'ye kaydetme komutlarını tamamla:",
+        word: [
+          { type: "text", val: "# 1. Sanal ortam oluştur\n" },
+          { type: "blank", ans: "virtualenv", ph: "komut?" },
+          { type: "text", val: " myenv\n\n# 2. macOS/Linux için aktifleştir\n" },
+          { type: "blank", ans: "source", ph: "komut?" },
+          { type: "text", val: " myenv/bin/" },
+          { type: "blank", ans: "activate", ph: "dosya?" },
+          { type: "text", val: "\n\n# 3. Kurulu paketleri dosyaya dök\npip " },
+          { type: "blank", ans: "freeze", ph: "alt komut?" },
+          { type: "text", val: " > requirements.txt" }
+        ],
+        sentence: [
+          { type: "text", val: "# 1. Sanal ortam oluştur\n" },
+          { type: "blank", ans: "virtualenv myenv", ph: "Tam satırı yaz..." },
+          { type: "text", val: "\n\n# 2. macOS/Linux için aktifleştir\n" },
+          { type: "blank", ans: "source myenv/bin/activate", ph: "Tam satırı yaz..." },
+          { type: "text", val: "\n\n# 3. Kurulu paketleri requirements.txt'ye kaydet\n" },
+          { type: "blank", ans: "pip freeze > requirements.txt", ph: "Tam satırı yaz..." }
+        ]
+      },
+      "algo-search": {
+        title: "🧩 Kod Tamamlama: Linear Search & While Döngüsü (PDF 6)",
+        desc: "Slayttaki doğrusal arama fonksiyonunu ve while döngüsü artışını tamamla:",
+        word: [
+          { type: "text", val: "def search(arr, n, x):\n    for i in " },
+          { type: "blank", ans: "range(n)", ph: "döngü?" },
+          { type: "text", val: ":\n        if (arr[i] == x):\n            " },
+          { type: "blank", ans: "return i", ph: "döndür?" },
+          { type: "text", val: "\n    return " },
+          { type: "blank", ans: "-1", ph: "yoksa?" }
+        ],
+        sentence: [
+          { type: "text", val: "def search(arr, n, x):\n    for i in range(n):\n        " },
+          { type: "blank", ans: "if (arr[i] == x):", ph: "Koşul satırını yaz..." },
+          { type: "text", val: "\n            return i\n    " },
+          { type: "blank", ans: "return -1", ph: "Bulunamazsa satırı..." }
+        ]
+      },
+      "numpy-basics": {
+        title: "🧩 Kod Tamamlama: NumPy 2D Array & Attributes (PDF 7)",
+        desc: "2D NumPy dizisi oluşturup boyut (shape), eleman sayısı (size) ve veri tipini (dtype) yazdır:",
+        word: [
+          { type: "text", val: "import numpy as np\na = np." },
+          { type: "blank", ans: "array", ph: "metot?" },
+          { type: "text", val: "([[5.2, 3.0, 4.5], [9.1, 0.1, 0.3]])\nprint(a." },
+          { type: "blank", ans: "shape", ph: "boyut?" },
+          { type: "text", val: ")   # (2, 3)\nprint(a." },
+          { type: "blank", ans: "size", ph: "eleman sayısı?" },
+          { type: "text", val: ")    # 6\nprint(a." },
+          { type: "blank", ans: "dtype", ph: "veri tipi?" },
+          { type: "text", val: ")   # float64" }
+        ],
+        sentence: [
+          { type: "text", val: "import numpy as np\n" },
+          { type: "blank", ans: "a = np.array([[5.2, 3.0, 4.5], [9.1, 0.1, 0.3]])", ph: "2D array tanımını yaz..." },
+          { type: "text", val: "\n" },
+          { type: "blank", ans: "print(a.shape)", ph: "Boyutu yazdıran satır..." },
+          { type: "text", val: "\nprint(a.size)\nprint(a.dtype)" }
+        ]
+      },
+      "pandas-ops": {
+        title: "🧩 Kod Tamamlama: Pandas Temizleme, Seçim & Gruplama (PDF 8)",
+        desc: "CSV oku, eksik satırları yerinde sil, en yüksek 5 maaşı al ve takıma göre ortalama hesapla:",
+        word: [
+          { type: "text", val: "df = pd." },
+          { type: "blank", ans: "read_csv", ph: "okuma?" },
+          { type: "text", val: "(\"players.csv\")\ndf." },
+          { type: "blank", ans: "dropna", ph: "eksik sil?" },
+          { type: "text", val: "(inplace=" },
+          { type: "blank", ans: "True", ph: "kalıcı?" },
+          { type: "text", val: ")\ntop5 = df." },
+          { type: "blank", ans: "nlargest", ph: "en büyük?" },
+          { type: "text", val: "(5, \"Salary\")\navg = df." },
+          { type: "blank", ans: "groupby", ph: "grupla?" },
+          { type: "text", val: "(\"Team\")[\"Salary\"]." },
+          { type: "blank", ans: "mean()", ph: "ortalama?" }
+        ],
+        sentence: [
+          { type: "text", val: "df = pd.read_csv(\"players.csv\")\n" },
+          { type: "blank", ans: "df.dropna(inplace=True)", ph: "Eksik verileri yerinde silen satır..." },
+          { type: "text", val: "\n" },
+          { type: "blank", ans: "top5 = df.nlargest(5, \"Salary\")", ph: "En yüksek 5 maaşı alan satır..." },
+          { type: "text", val: "\n" },
+          { type: "blank", ans: "avg = df.groupby(\"Team\")[\"Salary\"].mean()", ph: "Takıma göre ortalama alan satır..." }
+        ]
+      },
+      "matplotlib-plot": {
+        title: "🧩 Kod Tamamlama: Matplotlib Çizim İş Akışı (PDF 9)",
+        desc: "Çizgi grafiği çiz, başlık ekle, dosyaya kaydet ve ekranda göster:",
+        word: [
+          { type: "text", val: "import matplotlib.pyplot as plt\nplt." },
+          { type: "blank", ans: "plot", ph: "çiz?" },
+          { type: "text", val: "(x, y, color=\"red\", marker=\"o\")\nplt." },
+          { type: "blank", ans: "title", ph: "başlık?" },
+          { type: "text", val: "(\"Grafik\")\nplt." },
+          { type: "blank", ans: "savefig", ph: "kaydet?" },
+          { type: "text", val: "(\"grafik.png\")\nplt." },
+          { type: "blank", ans: "show()", ph: "göster?" }
+        ],
+        sentence: [
+          { type: "text", val: "import matplotlib.pyplot as plt\n" },
+          { type: "blank", ans: "plt.plot(x, y, color=\"red\", marker=\"o\")", ph: "Çizim satırını yaz..." },
+          { type: "text", val: "\nplt.title(\"Grafik\")\n" },
+          { type: "blank", ans: "plt.savefig(\"grafik.png\")", ph: "Kaydetme satırı..." },
+          { type: "text", val: "\nplt.show()" }
+        ]
+      },
+      "scraping-bs4": {
+        title: "🧩 Kod Tamamlama: BeautifulSoup ile Sayfa Kazıma (PDF 10)",
+        desc: "Sayfayı requests ile çek, BeautifulSoup ile ayrıştır ve tüm <a> linklerinin href adreslerini yazdır:",
+        word: [
+          { type: "text", val: "req = requests." },
+          { type: "blank", ans: "get", ph: "istek?" },
+          { type: "text", val: "(url)\nsoup = " },
+          { type: "blank", ans: "BeautifulSoup", ph: "sınıf?" },
+          { type: "text", val: "(req.content, \"" },
+          { type: "blank", ans: "html.parser", ph: "parser?" },
+          { type: "text", val: "\")\nfor link in soup." },
+          { type: "blank", ans: "find_all", ph: "tümünü bul?" },
+          { type: "text", val: "(\"a\"):\n    print(link." },
+          { type: "blank", ans: "get('href')", ph: "özellik al?" },
+          { type: "text", val: ")" }
+        ],
+        sentence: [
+          { type: "text", val: "req = requests.get(url)\n" },
+          { type: "blank", ans: "soup = BeautifulSoup(req.content, \"html.parser\")", ph: "Soup nesnesi oluşturma satırı..." },
+          { type: "text", val: "\nfor link in soup.find_all(\"a\"):\n    " },
+          { type: "blank", ans: "print(link.get('href'))", ph: "Linki yazdıran satır..." }
+        ]
+      },
+      "regex-patterns": {
+        title: "🧩 Kod Tamamlama: Regex Telefon & Rakam Yakalama (PDF 11)",
+        desc: "xxx-xxx-xxxx formatındaki telefon numaralarını metinden re.findall ile çek:",
+        word: [
+          { type: "text", val: "import re\npattern = r\"" },
+          { type: "blank", ans: "\\d{3}", ph: "3 rakam?" },
+          { type: "text", val: "-" },
+          { type: "blank", ans: "\\d{3}", ph: "3 rakam?" },
+          { type: "text", val: "-" },
+          { type: "blank", ans: "\\d{4}", ph: "4 rakam?" },
+          { type: "text", val: "\"\nmatch = re." },
+          { type: "blank", ans: "findall", ph: "tümünü bul?" },
+          { type: "text", val: "(pattern, text)" }
+        ],
+        sentence: [
+          { type: "text", val: "import re\n" },
+          { type: "blank", ans: "pattern = r\"\\d{3}-\\d{3}-\\d{4}\"", ph: "Regex pattern satırını yaz..." },
+          { type: "text", val: "\n" },
+          { type: "blank", ans: "match = re.findall(pattern, text)", ph: "Eşleşmeleri bulan satır..." }
+        ]
+      },
+      "ml-keras": {
+        title: "🧩 Kod Tamamlama: Keras FNN & Perceptron Güncelleme (PDF 12)",
+        desc: "Keras Sequential modeline çıkış katmanı ekle, compile et ve evaluate ile test et:",
+        word: [
+          { type: "text", val: "model.add(Dense(512, activation='relu', input_shape=(784,)))\nmodel.add(Dense(10, activation='" },
+          { type: "blank", ans: "softmax", ph: "çoklu sınıf?" },
+          { type: "text", val: "'))\nmodel." },
+          { type: "blank", ans: "compile", ph: "derle?" },
+          { type: "text", val: "(loss='" },
+          { type: "blank", ans: "categorical_crossentropy", ph: "kayıp?" },
+          { type: "text", val: "', metrics=['accuracy'])\nscore = model." },
+          { type: "blank", ans: "evaluate", ph: "test et?" },
+          { type: "text", val: "(x_test, y_test, verbose=0)" }
+        ],
+        sentence: [
+          { type: "text", val: "model.add(Dense(512, activation='relu', input_shape=(784,)))\n" },
+          { type: "blank", ans: "model.add(Dense(10, activation='softmax'))", ph: "10 sınıflı çıkış katmanı..." },
+          { type: "text", val: "\nmodel.compile(loss='categorical_crossentropy', metrics=['accuracy'])\n" },
+          { type: "blank", ans: "score = model.evaluate(x_test, y_test, verbose=0)", ph: "Modeli test eden satır..." }
+        ]
+      }
+    };
+
+    const clozeState = {};
+
+    function renderCloze(id) {
+      const mount = document.querySelector(`.cloze-mount[data-id="${id}"]`);
+      const cfg = clozeChallenges[id];
+      if (!mount || !cfg) return;
+      const mode = clozeState[id] || 'word';
+      const tokens = cfg[mode];
+
+      let blankIdx = 0;
+      const codeHtml = tokens.map(t => {
+        if (t.type === 'text') {
+          return t.val.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+        const bId = `${id}-b-${blankIdx++}`;
+        const cls = mode === 'sentence' ? 'cloze-input sentence' : 'cloze-input';
+        const w = mode === 'word' ? Math.max(95, t.ans.length * 10 + 18) + 'px' : '';
+        return `<input type="text" class="${cls}" id="${bId}" data-ans="${t.ans.replace(/"/g, '&quot;')}" placeholder="${t.ph}" style="${w ? 'width:' + w : ''}" autocomplete="off" spellcheck="false">`;
+      }).join('');
+
+      mount.innerHTML = `
+        <div class="cloze-card">
+          <div class="cloze-header">
+            <div class="cloze-title">${cfg.title}</div>
+            <div class="cloze-mode-group">
+              <button class="mode-pill ${mode === 'word' ? 'active' : ''}" onclick="setClozeMode('${id}', 'word')">🔤 Kelime Modu</button>
+              <button class="mode-pill ${mode === 'sentence' ? 'active' : ''}" onclick="setClozeMode('${id}', 'sentence')">📝 Cümle / Satır Modu</button>
+            </div>
+          </div>
+          <p class="cloze-desc">${cfg.desc}</p>
+          <pre><code>${codeHtml}</code></pre>
+          <div class="cloze-actions">
+            <button class="btn btn-primary" onclick="checkCloze('${id}')">✅ Kontrol Et</button>
+            <button class="btn" onclick="revealCloze('${id}')">👀 Cevabı Göster &amp; Doldur</button>
+            <button class="btn" onclick="resetCloze('${id}')">🔄 Sıfırla</button>
+            <span class="cloze-feedback" id="cfb-${id}"></span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllCloze() {
+      Object.keys(clozeChallenges).forEach(renderCloze);
+    }
+
+    function setClozeMode(id, mode) {
+      clozeState[id] = mode;
+      renderCloze(id);
+    }
+
+    function normCode(s) {
+      return s.trim().replace(/\s+/g, ' ').replace(/'/g, '"');
+    }
+
+    function checkCloze(id) {
+      const mount = document.querySelector(`.cloze-mount[data-id="${id}"]`);
+      const inputs = mount.querySelectorAll('.cloze-input');
+      let correct = 0;
+      inputs.forEach(inp => {
+        inp.classList.remove('correct', 'wrong', 'revealed');
+        if (normCode(inp.value) === normCode(inp.dataset.ans)) {
+          inp.classList.add('correct');
+          correct++;
+        } else {
+          inp.classList.add('wrong');
+        }
+      });
+      const fb = document.getElementById(`cfb-${id}`);
+      if (correct === inputs.length) {
+        fb.style.color = 'var(--success)';
+        fb.textContent = `🎉 Harika! ${correct}/${inputs.length} doğru!`;
+      } else {
+        fb.style.color = 'var(--danger)';
+        fb.textContent = `${correct}/${inputs.length} doğru. Takıldığın yerde "Cevabı Göster & Doldur" butonuna basabilirsin.`;
+      }
+    }
+
+    function revealCloze(id) {
+      const mount = document.querySelector(`.cloze-mount[data-id="${id}"]`);
+      const inputs = mount.querySelectorAll('.cloze-input');
+      inputs.forEach(inp => {
+        inp.value = inp.dataset.ans;
+        inp.classList.remove('wrong', 'correct');
+        inp.classList.add('revealed');
+      });
+      const fb = document.getElementById(`cfb-${id}`);
+      fb.style.color = 'var(--warning)';
+      fb.textContent = '💡 Tüm boşluklar otomatik dolduruldu! İnceleyip "Sıfırla" ile tekrar deneyebilirsin.';
+    }
+
+    function resetCloze(id) {
+      renderCloze(id);
+    }
+
+    // 10. Canlı Regex Laboratuvarı
+    function setRegexPreset(pat, txt) {
+      document.getElementById('regexPatternInput').value = pat;
+      document.getElementById('regexTextInput').value = txt;
+      runRegexLab();
+    }
+
+    function runRegexLab() {
+      const patEl = document.getElementById('regexPatternInput');
+      const txtEl = document.getElementById('regexTextInput');
+      const outEl = document.getElementById('regexLabOutput');
+      if (!patEl || !txtEl || !outEl) return;
+      try {
+        const re = new RegExp(patEl.value, 'g');
+        const matches = txtEl.value.match(re) || [];
+        outEl.className = 'alert';
+        outEl.innerHTML = `<strong>Bulunan Eşleşmeler (${matches.length} adet):</strong> <code>${JSON.stringify(matches)}</code>`;
+      } catch (err) {
+        outEl.className = 'alert alert-danger';
+        outEl.textContent = 'Geçersiz Regex deseni: ' + err.message;
+      }
+    }
+
+    // 11. Confusion Matrix Hesaplayıcı
+    function updateCM() {
+      const tp = parseInt(document.getElementById('cmTP')?.value, 10) || 0;
+      const tn = parseInt(document.getElementById('cmTN')?.value, 10) || 0;
+      const fp = parseInt(document.getElementById('cmFP')?.value, 10) || 0;
+      const fn = parseInt(document.getElementById('cmFN')?.value, 10) || 0;
+      const out = document.getElementById('cmOutput');
+      if (!out) return;
+      const total = tp + tn + fp + fn;
+      const acc = total > 0 ? (((tp + tn) / total) * 100).toFixed(2) : '0.00';
+      out.innerHTML = `<strong>Accuracy = (${tn} + ${tp}) / ${total} = <span style="color:var(--success);font-size:1.1rem;">%${acc}</span></strong> (Doğru Tahmin: ${tp + tn}, Hatalı: ${fp + fn})`;
+    }
+
     renderByteTape();
     setLayoutSim('pack-top');
     renderGlossary();
     renderQuiz();
+    renderAllCloze();
+    runRegexLab();
+    updateCM();
   </script>
 </body>
 </html>
